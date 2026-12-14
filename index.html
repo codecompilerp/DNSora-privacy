@@ -26,7 +26,7 @@
   <body>
   <main>
     <h1><span class="accent">DNS</span>ora Privacy Policy</h1>
-    <p class="meta">Effective date: 24 November 2026</p>
+    <p class="meta">Effective date: 15 December 2026</p>
 
     <div class="card">
       <p>DNSora ("the app") is published by <strong>Code Compiler</strong>. This policy explains what
@@ -39,7 +39,7 @@
     <p>DNSora is a set of DNS and network tools. Each tool only sends what it needs to answer the check you start:</p>
     <ul>
       <li><strong>DNS Checker:</strong> to show how a record looks around the world, the domain (or IP) you type
-      and the record type are sent directly, over standard DNS (UDP port 53), to the public DNS servers listed in
+      and the record type are sent directly, over standard DNS (UDP port 53, or TCP port 53 when UDP gets no answer), to the public DNS servers listed in
       the app (62 servers, run by providers based in 31 countries): <strong>Google</strong>,
       <strong>Cloudflare</strong>, <strong>Quad9</strong>, <strong>OpenDNS (Cisco)</strong>, <strong>Hurricane
       Electric</strong>, <strong>Lumen (Level 3)</strong>, <strong>UltraDNS (Vercara)</strong>, <strong>Dyn
@@ -64,10 +64,16 @@
       like the normal DNS your phone uses every day. If your network blocks UDP port 53, the DNS Checker instead
       sends the same query over encrypted DNS-over-HTTPS to <strong>Google Public DNS</strong>,
       <strong>Cloudflare DNS</strong>, <strong>AdGuard DNS</strong>, <strong>NextDNS</strong> and
-      <strong>Alibaba AliDNS</strong>.</li>
-      <li><strong>DNS Lookup:</strong> the domain or IP you type and the record type are sent over encrypted
-      DNS-over-HTTPS to the public resolver you choose, <strong>Google Public DNS</strong> (dns.google) or
-      <strong>Cloudflare DNS</strong> (cloudflare-dns.com).</li>
+      <strong>Alibaba AliDNS</strong>. The same question is also asked of your phone's own DNS resolver (see
+      DNS Lookup below) so you can compare your network with the world.</li>
+      <li><strong>DNS Lookup:</strong> by default ("Device DNS") the domain or IP you type and the record type
+      are sent to the DNS resolver your phone already uses: your Wi-Fi router, your mobile carrier, your company
+      DNS, or the Private DNS you set in Android, the same way every other app looks up names. In Settings you
+      can choose encrypted DNS-over-HTTPS to <strong>Google Public DNS</strong> (dns.google) or
+      <strong>Cloudflare DNS</strong> (cloudflare-dns.com) instead.</li>
+      <li><strong>App updates:</strong> when the app opens it asks the Google Play Store app on your phone whether
+      a newer version of DNSora is available, and shows an update prompt if so. This uses Google Play's in-app
+      updates; the app itself sends nothing to us.</li>
       <li><strong>WHOIS / Domain info:</strong> the domain or IP you type is sent to <strong>rdap.org</strong>,
       which forwards the request to the registry or regional internet registry responsible for it.</li>
       <li><strong>My IP:</strong> when you open My IP, the app sends a request to <strong>ip-api.com</strong>. Like
